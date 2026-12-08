@@ -1,5 +1,4 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Reveal, SplitHeading } from "@/components/site/motion";
@@ -16,21 +15,16 @@ export function ProductCTA() {
           />
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl leading-relaxed text-signal-foreground/80">
-              Bring your connected devices, sensor records, and infrastructure operations together
-              with a clearer, more organized approach.
+              Start with a connected operational picture today, then grow your intelligence
+              capabilities as your workflows and data mature.
             </p>
           </Reveal>
         </div>
         <Reveal className="flex flex-wrap gap-4">
           <Button asChild variant="ink" size="lg">
-            <Link to="/" hash="contact">
-              Get in touch <ArrowUpRight />
-            </Link>
-          </Button>
-          <Button asChild variant="outline-light" size="lg" className="border-signal-foreground/60">
-            <Link to="/" hash="home">
-              <ArrowLeft /> Back to home
-            </Link>
+            <a href="https://portal.zensvora.net" target="_blank" rel="noreferrer">
+              Open Sentinel <ArrowUpRight />
+            </a>
           </Button>
         </Reveal>
       </div>

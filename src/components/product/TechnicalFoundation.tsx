@@ -1,95 +1,82 @@
-import { motion } from "framer-motion";
-import { CheckCircle2, Layers, Monitor, Sparkles } from "lucide-react";
+import { Activity, Boxes, ClipboardCheck, FileBarChart, TriangleAlert } from "lucide-react";
 
-import { Reveal, SplitHeading } from "@/components/site/motion";
+import { Reveal, SplitHeading, Stagger, StaggerItem } from "@/components/site/motion";
 import { SectionLabel } from "@/components/site/SectionLabel";
-import { cn } from "@/lib/utils";
 
-const layers = [
+const capabilities = [
   {
-    icon: Monitor,
-    name: "Presentation Layer",
-    status: "Implemented",
-    text: "The web interface where teams browse device registries, review sensor records and manage anomaly investigations.",
-    showcase: false,
+    icon: Boxes,
+    title: "A dependable asset picture",
+    text: "Keep devices, sensors, gateways and infrastructure assets organized with the details your team needs to recognize and manage them.",
   },
   {
-    icon: Layers,
-    name: "Application and Data Layer",
-    status: "Implemented",
-    text: "Business logic, structured storage and workflows for devices, sensor readings, anomalies, users and reports.",
-    showcase: false,
+    icon: Activity,
+    title: "Sensor history with context",
+    text: "Keep readings connected to their source, timestamp and measurement unit so past observations remain useful and understandable.",
   },
   {
-    icon: Sparkles,
-    name: "Technical Technology Showcase",
-    status: "Showcase only",
-    text: "A presentation of edge AI and GPU-accelerated technologies relevant to the future of connected infrastructure. Not integrated.",
-    showcase: true,
+    icon: TriangleAlert,
+    title: "Anomalies that can be followed through",
+    text: "Bring severity, affected assets and investigation status into a clear case record instead of leaving unusual activity in scattered notes.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "A visible path to resolution",
+    text: "Assign ownership, capture investigation notes and response actions, then track progress through a recorded outcome.",
+  },
+  {
+    icon: FileBarChart,
+    title: "A history teams can review",
+    text: "Use operational summaries and structured reports to look back across device activity, investigations and recorded outcomes.",
   },
 ];
 
 export function TechnicalFoundation() {
   return (
-    <section className="relative py-24 md:py-36">
-      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 md:px-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <SectionLabel index="01" label="Technical foundation" />
-          <SplitHeading className="display-lg mt-8" lines={["Three layers.", <span className="text-steel">One clear line.</span>]} />
-          <Reveal delay={0.1}>
-            <p className="mt-8 max-w-md leading-relaxed text-ink/70">
-              We draw a clear distinction between what the Zensvora application does today and the
-              technologies we present as part of its broader technical positioning.
+    <section id="sentinel-capabilities" className="relative py-24 md:py-36">
+      <div aria-hidden className="tech-grid absolute inset-0 opacity-35" />
+      <div className="relative mx-auto max-w-[1440px] px-5 md:px-10">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionLabel index="01" label="The Sentinel workspace" />
+            <SplitHeading
+              className="display-lg mt-8"
+              lines={[
+                "A clearer view",
+                <span className="text-steel">of connected operations.</span>,
+              ]}
+            />
+          </div>
+          <Reveal className="lg:col-span-5 lg:col-start-8 lg:self-end">
+            <p className="max-w-xl leading-relaxed text-ink/70">
+              When asset lists, sensor logs and follow-up work live in different places, the story
+              behind an event gets hard to see. Sentinel brings the working record together so
+              people can understand what happened, who is handling it and what comes next.
             </p>
-            <div className="mt-10 flex flex-wrap gap-6 text-sm">
-              <span className="flex items-center gap-2"><span className="h-3 w-3 bg-ink" /> Implemented</span>
-              <span className="flex items-center gap-2"><span className="h-3 w-3 border border-dashed border-signal" /> Showcase</span>
-            </div>
           </Reveal>
         </div>
 
-        <div className="relative lg:col-span-6 lg:col-start-7">
-          <div className="flex flex-col-reverse gap-4">
-            {layers.map((l, i) => (
-              <motion.div
-                key={l.name}
-                initial={{ opacity: 0, x: 40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className={cn(
-                  "relative p-7 transition-transform duration-500 hover:-translate-y-1",
-                  l.showcase
-                    ? "border border-dashed border-signal bg-paper"
-                    : i === 0
-                      ? "bg-ink-soft text-ink-foreground"
-                      : "bg-ink text-ink-foreground",
-                )}
-                style={{ marginLeft: `${i * 6}%` }}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <l.icon className="h-5 w-5 text-signal" />
-                    <h3 className="font-display text-xl font-semibold tracking-tight">{l.name}</h3>
-                  </div>
-                  <span
-                    className={cn(
-                      "tech-label flex shrink-0 items-center gap-1.5",
-                      l.showcase ? "text-signal" : "text-ink-foreground/60",
-                    )}
-                  >
-                    {!l.showcase && <CheckCircle2 className="h-3.5 w-3.5" />}
-                    {l.status}
-                  </span>
-                </div>
-                <p className={cn("mt-4 text-sm leading-relaxed", l.showcase ? "text-muted-foreground" : "text-ink-foreground/60")}>
-                  {l.text}
-                </p>
-                <span className="absolute bottom-3 right-4 font-mono text-[0.6rem] opacity-40">L{i + 1}</span>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+        <Stagger
+          className="mt-16 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5"
+          stagger={0.06}
+        >
+          {capabilities.map(({ icon: Icon, title, text }, i) => (
+            <StaggerItem
+              key={title}
+              className="group relative min-h-[270px] bg-paper p-6 transition-colors duration-500 hover:bg-white"
+            >
+              <div className="flex items-center justify-between">
+                <Icon className="h-5 w-5 text-signal" />
+                <span className="font-mono text-xs text-ink/35">0{i + 1}</span>
+              </div>
+              <h3 className="mt-12 font-display text-xl font-semibold leading-tight tracking-tight">
+                {title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              <span className="absolute bottom-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-signal transition-transform duration-500 group-hover:scale-x-100" />
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
     </section>
   );

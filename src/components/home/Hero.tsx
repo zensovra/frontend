@@ -184,7 +184,7 @@ export function Hero() {
             className="mt-8 flex flex-wrap items-center gap-6"
           >
             <Button asChild variant="ink" size="lg">
-              <Link to="/" hash="overview">
+              <Link to="/product">
                 Explore Our Platform <ArrowUpRight />
               </Link>
             </Button>
