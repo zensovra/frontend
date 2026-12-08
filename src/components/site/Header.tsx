@@ -85,7 +85,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link
+          {/* <Link
             to="/product"
             className={cn(
               "tech-label flex items-center gap-2 px-3 py-2 transition-colors hover:text-signal",
@@ -94,10 +94,10 @@ export function Header() {
           >
             <span className="h-1.5 w-1.5 animate-blink rounded-full bg-signal" />
             Product
-          </Link>
+          </Link> */}
           <Button asChild variant="ink" size="sm">
-            <Link to="/" hash="contact">
-              ZENV.O <ArrowUpRight />
+            <Link to="/product">
+              Explore Sentinel <ArrowUpRight />
             </Link>
           </Button>
         </div>
@@ -144,6 +144,7 @@ export function Header() {
                     {item.product ? (
                       <Link
                         to="/product"
+                        onClick={() => setOpen(false)}
                         className="flex items-baseline gap-4 py-2 font-display text-4xl font-semibold uppercase tracking-tight"
                       >
                         <span className="font-mono text-xs text-signal">0{i + 1}</span>
@@ -164,8 +165,8 @@ export function Header() {
                 ))}
               </ul>
               <Button asChild variant="signal" size="lg" className="mt-auto w-full">
-                <Link to="/" hash="contact" onClick={() => setOpen(false)}>
-                  ZENV.O <ArrowUpRight />
+                <Link to="/product" onClick={() => setOpen(false)}>
+                  Explore Sentinel <ArrowUpRight />
                 </Link>
               </Button>
             </div>
